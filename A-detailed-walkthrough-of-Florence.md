@@ -175,4 +175,25 @@ mesh.IsCurvilinear
 mesh.IsEquallySpaced
 mesh.IsSimilar(other_mesh)
 mesh.IsEqualOrder(other_mesh)
+mesh.Lengths()
+mesh.Areas()
+mesh.Volumes()
+mesh.AspectRatios()
+~~~
+
+
+### i) Mesh conversion routines
+The `Mesh` class of Florence supports converting an already loaded mesh to a different type of mesh, for instance
+
+~~~python
+mesh.ConvertTrisToQuads()
+mesh.ConvertQuadsToTris()
+mesh.ConvertTetsToHexes()
+mesh.ConvertHexesToTets()
+~~~
+
+Furthermore higher order elements can also be tessellated locally to generate low order mesh with the same number of nodes in the computational mesh
+
+~~~python
+mesh.ConvertToLinearMesh()
 ~~~
