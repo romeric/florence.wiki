@@ -109,7 +109,7 @@ Low and high order meshes can be cut through using either the `RemoveElements` o
 # geometric cuts
 new_mesh = mesh.RemoveElements(xyz_min_max_array)
 # algebraic cuts
-new_mesh = mesh.GetLocalisedMesh(elements_indices_to_remove)
+new_mesh = mesh.GetLocalisedMesh(elements_indices_to_retain)
 ~~~
 
 ### f) Mesh boolean operations 
