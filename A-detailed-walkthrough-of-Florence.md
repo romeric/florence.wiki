@@ -6,7 +6,7 @@ from Florence import *
 
 ## 1. Generating meshes in Florence
 ### a) Basics of meshing and predefined shapes
-We are going to have a look at generating and preparing meshes in Florence for finite element analysis. Florence offers the possibility to define meshes on a set of predefined shapes/geometries. As of version 0.1.4, Florence supports 5 types of elements. In Florence's terminology these are
+In this section, we are going to have a look at generating and preparing meshes in Florence for finite element analysis. Florence offers the possibility to define meshes on a set of predefined shapes/geometries. As of version 0.1.4, Florence supports 5 types of elements. In Florence's terminology these are
 
 1. `line`
 2. `tri`
@@ -80,7 +80,58 @@ mesh.GetHighOrderMesh(p=4)
 mesh.GetHighOrderMesh(p=4, equally_spaced=True)
 ~~~
 
-### c) Mesh properties and attributes
+Apart from standard high order elements, Florence also supports generating curvilinear meshes based on the [PostMesh](https://github.com/romeric/PostMesh/) backend. We will explore this later.
+
+### c) Mesh refinement and smoothing
+Uniform mesh refinement on all kinds of meshes is supported through the generic function `Refine`
+
+~~~python
+mesh.Refine(level=3)
+~~~
+
+Mesh smoothing (or rather non-uniform refinement) based on a given criterion is also supported. For example, to smooth out all elements with aspect ratio 2 and above we can do
+
+~~~python
+mesh.Smooth(criteria={'aspect_ratio':2})
+~~~
+
+### d) Mesh partitioning for parallel processing
+Low and high order meshes can be partitioned for parallel processing using the built-in `Partition` call
+
+~~~python
+partioned_mesh, partitioned_element_indices, partitioned_nodes_indices = mesh.Partition(n=12)
+~~~
+
+### e) Mesh cutting operations 
+Low and high order meshes can be cut through using either the `RemoveElements` or `GetLocalisedMesh` functions
+
+~~~python
+# geometric cuts
+new_mesh = mesh.RemoveElements(xyz_min_max_array)
+# algebraic cuts
+new_mesh = mesh.GetLocalisedMesh(elements_indices_to_remove)
+~~~
+
+### f) Mesh boolean operations 
+Meshes can be merged together simply through the `+`, `-` calls
+
+~~~python
+mesh = Mesh().Square() + Mesh().Square(lower_left_point=(1,0))
+~~~
+
+
+### g) Reading external meshes
+The `Mesh` class of Florence supports reading meshes written in different formats such as Gmsh (`.msh`), `.obj`, GID, Salome, FRO, HDF5 etc
+
+~~~python
+mesh.ReadGmsh("mesh_file_name.msh", element_type="tet")
+mesh.ReadOBJ("mesh_file_name.obj", element_type="tri")
+# or simply call
+mesh.Read(filename, reader_type="gmsh", element_type="tet")
+~~~
+
+
+### h) Mesh properties and attributes
 Inquiring mesh edges/faces, boundary edges/faces is as simple as
 
 ~~~python
@@ -106,51 +157,22 @@ Finding which nodes are shared between which elements can be done as follows
 elements_sharing_nodes = mesh.GetNodeCommonality()
 ~~~ 
 
-### d) Mesh refinement and smoothing
-Uniform mesh refinement on all kinds of meshes is supported through the generic function `Refine`
+A series of other attributes are available to query, such as
 
 ~~~python
-mesh.Refine(level=3)
-~~~
-
-Mesh smoothing (or rather non-uniform refinement) based on a given criterion is also supported. For example, to smooth out all elements with aspect ratio 2 and above we can do
-
-~~~python
-mesh.Smooth(criteria={'aspect_ratio':2})
-~~~
-
-
-### e) Mesh partitioning for parallel processing
-Low and high order meshes can be partitioned for parallel processing using the built-in `Partition` call
-
-~~~python
-partioned_mesh, partitioned_element_indices, partitioned_nodes_indices = mesh.Partition(n=12)
-~~~
-
-### f) Mesh cutting operations 
-Low and high order meshes can be cut through using either the `RemoveElements` or `GetLocalisedMesh` functions
-
-~~~python
-# geometric cuts
-new_mesh = mesh.RemoveElements(xyz_min_max_array)
-# algebraic cuts
-new_mesh = mesh.GetLocalisedMesh(elements_indices_to_remove)
-~~~
-
-### g) Mesh boolean operations 
-Meshes can be merged together simply through the `+`, `-` calls
-
-~~~python
-mesh = Mesh().Square() + Mesh().Square(lower_left_point=(1,0))
-~~~
-
-
-### h) Reading external meshes
-The `Mesh` class of Florence supports reading meshes written in different formats such as Gmsh (`.msh`), `.obj`, GID, Salome, FRO, HDF5 etc
-
-~~~python
-mesh.ReadGmsh("mesh_file_name.msh", element_type="tet")
-mesh.ReadOBJ("mesh_file_name.obj", element_type="tri")
-# or simply call
-mesh.Read(filename, reader_type="gmsh", element_type="tet")
+mesh.GetNumberOfElements()
+mesh.GetNumberOfNodes()
+mesh.InferElementType()
+mesh.InferBoundaryElementType()
+mesh.InferPolynomialDegree()
+mesh.InferSpatialDimension()
+mesh.InferNumberOfNodesPerElement()
+mesh.InferNumberOfNodesPerLinearElement()
+mesh.CreateDummyLowerDimensionalMesh()
+mesh.CreateDummyUpperDimensionalMesh()
+mesh.IsHighOrder
+mesh.IsCurvilinear
+mesh.IsEquallySpaced
+mesh.IsSimilar(other_mesh)
+mesh.IsEqualOrder(other_mesh)
 ~~~
