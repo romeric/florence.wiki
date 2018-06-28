@@ -127,7 +127,7 @@ Low and high order meshes can be partitioned for parallel processing using the b
 partioned_mesh, partitioned_element_indices, partitioned_nodes_indices = mesh.Partition(n=12)
 ~~~
 
-### e) Mesh cutting operations 
+### f) Mesh cutting operations 
 Low and high order meshes can be cut through using either the `RemoveElements` or `GetLocalisedMesh` functions
 
 ~~~python
@@ -137,7 +137,7 @@ new_mesh = mesh.RemoveElements(xyz_min_max_array)
 new_mesh = mesh.GetLocalisedMesh(elements_indices_to_remove)
 ~~~
 
-### f) Mesh boolean operations 
+### g) Mesh boolean operations 
 Meshes can be merged together simply through the `+`, `-` calls
 
 ~~~python
@@ -145,7 +145,7 @@ mesh = Mesh().Square() + Mesh().Square(lower_left_point=(1,0))
 ~~~
 
 
-### g) Reading external meshes
+### h) Reading external meshes
 The `Mesh` class of Florence supports reading meshes written in different formats such as Gmsh (`.msh`), `.obj`, GID, Salome, FRO, HDF5 etc
 
 ~~~python
