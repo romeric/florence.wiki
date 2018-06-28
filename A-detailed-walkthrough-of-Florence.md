@@ -24,11 +24,16 @@ mesh.Square(nx=2, ny=2, element_type="quad")
 This will create a quadrilateral mesh on a unit square domain with 4 elements. We can access the nodal coordinates and element connectivity of the mesh simply by
 
 ~~~python
+print(mesh.GetPoints())
+print(mesh.GetElements())
+~~~
+Or we can simply query
+~~~python
 print(mesh.points)
 print(mesh.elements)
 ~~~
 
-For a more general rectangular shapes, we can define a `Rectangle` mesh as follows
+These attributes are standard NumPy arrays. For a more general rectangular shapes, we can define a `Rectangle` mesh as follows
 
 ~~~python
 mesh = Mesh()
